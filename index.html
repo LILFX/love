@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Phylister ♥</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="A little interactive proposal for Phylister Khasiva" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Login / gate -->
+    <section id="gate" class="card center">
+      <h1>Hey pretty — what's the magic word?</h1>
+      <p class="hint">Small hint: it's your birthday date ✨</p>
+
+      <div class="input-row">
+        <input id="birthday-input" type="text" placeholder="e.g. 23/11" inputmode="numeric" aria-label="Enter birthday" />
+        <button id="enter-btn" class="btn">Open</button>
+      </div>
+
+      <p id="gate-feedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- Main content -->
+    <section id="main" class="card hidden">
+      <!-- Letter section -->
+      <section id="letter-section" class="letter-section">
+        <div class="letter-wrap">
+          <div id="letter-text" class="letter-text">
+            <p>Phylister, every moment with you feels like heaven.</p>
+            <p>Your eyes… they mesmerize me, hot and captivating, I get lost in them.</p>
+            <p>Your touch… soft, tender, and electric — like paradise itself.</p>
+            <p>Your scent is one in a million, intoxicating in the best way.</p>
+            <p>Your height… perfect, like you were sculpted just for me.</p>
+            <p>You are warmth, beauty, and love wrapped in one, and I feel endlessly lucky to have you in my life.</p>
+          </div>
+        </div>
+      </section>
+
+      <header class="welcome">
+        <h2>Welcome, <span id="victim-name">Phylister Khasiva</span> 💕</h2>
+        <p class="sub">Made with love — Peter Njenga</p>
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" data-tab="flower" role="tab">Flower</button>
+        <button class="tab" data-tab="songs" role="tab">Song List</button>
+        <button class="tab" data-tab="proposal" role="tab">Proposal</button>
+      </nav>
+
+      <section class="tab-contents">
+        <!-- Flower Tab -->
+        <article id="flower" class="tab-content" role="tabpanel">
+          <h3>A Flower For You</h3>
+          <div class="flower-wrap" aria-hidden="true">
+            <svg class="flower" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="petalGrad" cx="50%" cy="30%">
+                  <stop offset="0%" stop-color="#ffc0dd"/>
+                  <stop offset="100%" stop-color="#8b6aff"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(100,100)">
+                <g class="petals">
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(45)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(135)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(225)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(270)"/>
+                  <ellipse cx="0" cy="-38" rx="16" ry="36" fill="url(#petalGrad)" transform="rotate(315)"/>
+                </g>
+                <circle cx="0" cy="0" r="12" fill="#ffd77a" />
+                <rect x="-3" y="12" width="6" height="60" rx="3" fill="#4b8f6f"/>
+              </g>
+            </svg>
+          </div>
+          <p class="muted">A little bloom — just like you 🌸</p>
+        </article>
+
+        <!-- Songs Tab -->
+        <article id="songs" class="tab-content" role="tabpanel">
+          <h3>Song List</h3>
+          <p class="muted">Click to play:</p>
+          <ul class="song-list">
+            <li><button class="song-play" data-src="assets/music/SAUTI SOL - SURA YAKO (OFFICIAL MUSIC VIDEO) SMS [Skiza 1063395] to 811.mp3">Sauti Sol — Sura Yako</button></li>
+            <li><button class="song-play" data-src="assets/music/Trevor Martin Keeper (Performance Video).mp3">Trevor Martin — She is a Keeper</button></li>
+          </ul>
+          <div id="audio-controls" class="audio-controls">
+            <audio id="player" preload="auto" playsinline></audio>
+            <div class="player-ui">
+              <button id="player-toggle" class="icon-btn">►</button>
+              <span id="player-track">No track loaded</span>
+            </div>
+          </div>
+        </article>
+
+        
+
+        <!-- Proposal Tab -->
+        <article id="proposal" class="tab-content" role="tabpanel">
+          <h3>The Question</h3>
+          <p class="lead">Hey Phylister — I, <strong>Peter Njenga</strong>, would like you to be my girlfriend.</p>
+
+          <div class="proposal-actions">
+            <button id="yes-btn" class="btn big">Yes 💖</button>
+            <button id="no-btn" class="btn outline">No 😢</button>
+          </div>
+
+          <div id="no-flow" class="no-flow hidden">
+            <p class="muted">Please? 🧸</p>
+            <button id="please-btn" class="btn small">Okay.. one more chance</button>
+          </div>
+
+          <div id="yes-flow" class="yes-flow hidden">
+            <div class="thank">Aww thank you! ❤️</div>
+            <label for="date-picker" class="muted">When would you like our first date to be?</label>
+            <input id="date-picker" type="date" />
+            <p class="muted">And what type of date?</p>
+            <div class="date-type">
+              <button class="btn small type-btn" data-type="Food">Food Date 🍝</button>
+              <button class="btn small type-btn" data-type="Ice Cream">Ice Cream 🍦</button>
+              <button class="btn small type-btn" data-type="Nature">Nature 🌿</button>
+            </div>
+            <div id="final-confirm" class="final-confirm hidden"></div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <!-- Background music -->
+  <audio id="bg-music" src="assets/music/Trevor Martin Keeper (Performance Video).mp3" loop playsinline preload="auto"></audio>
+
+  <footer class="footer">
+    <small>Made with ❤️ by Peter </small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

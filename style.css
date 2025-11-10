@@ -1,0 +1,214 @@
+:root{
+  --bg1: #0b0520; /* deep black-ish */
+  --pink: #ff7fbf;
+  --purple: #7a51ff;
+  --muted: rgba(255,255,255,0.75);
+  --card: rgba(0,0,0,0.45);
+  --glass: rgba(255,255,255,0.04);
+  --accent: linear-gradient(135deg,var(--pink),var(--purple));
+  --radius: 18px;
+  --shadow: 0 6px 30px rgba(0,0,0,0.6);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1000px 600px at 10% 10%, rgba(122,81,255,0.12), transparent),
+              radial-gradient(900px 500px at 90% 90%, rgba(255,127,191,0.08), transparent),
+              var(--bg1);
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding:24px;
+}
+
+/* background hearts subtle */
+.bg-hearts{
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,127,191,0.06), transparent 20%),
+    radial-gradient(circle at 85% 80%, rgba(122,81,255,0.05), transparent 20%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* container */
+.container{width:100%;max-width:920px;z-index:2}
+
+/* card */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(6px) saturate(1.1);
+  border: 1px solid rgba(255,255,255,0.03);
+  margin:14px auto;
+}
+
+/* center alignment for gate */
+.center{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding:34px}
+
+/* typography */
+h1{font-family:"Dancing Script", "Poppins"; font-size:32px; margin:0}
+h2{font-family:"Dancing Script", "Poppins"; font-size:26px; margin:0}
+h3{margin:6px 0 12px 0}
+.lead{font-size:18px;margin:10px 0}
+
+/* input row */
+.input-row{display:flex;gap:8px;align-items:center;width:100%;max-width:420px}
+.input-row input{
+  flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);
+  background:transparent;color:inherit;font-size:16px;outline:none;
+}
+.btn{
+  padding:10px 14px;border-radius:12px;border:0;background:var(--accent);
+  background-size:200% 200%; font-weight:600; cursor:pointer;color:#fff;
+  box-shadow: 0 6px 18px rgba(122,81,255,0.12);
+}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted)}
+.btn.small{padding:8px 10px;border-radius:10px}
+.btn.big{padding:14px 18px;font-size:18px;border-radius:14px}
+.icon-btn{padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.04);color:#fff}
+
+/* feedback */
+.feedback{color: #ffd1e8;font-size:14px;min-height:18px}
+
+/* hidden */
+.hidden{display:none}
+
+/* autoplay overlay */
+.autoplay-overlay{
+  margin-top:16px;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+  border-radius:12px;padding:16px;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;
+}
+.big-play{font-size:22px;padding:12px 20px;border-radius:999px;}
+
+/* main area */
+.welcome{display:flex;flex-direction:column;gap:4px;padding-bottom:6px}
+.sub{color:rgba(255,255,255,0.75);font-size:13px}
+
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tab{padding:8px 12px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--pink),var(--purple));color:#111; font-weight:700;}
+
+/* tab content */
+.tab-contents{margin-top:16px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.muted{color:rgba(255,255,255,0.75)}
+
+/* flower */
+.flower-wrap{display:flex;justify-content:center;align-items:center}
+.flower{width:180px;height:180px;transform-origin:center;animation:flower-sway 5s ease-in-out infinite}
+@keyframes flower-sway{
+  0%{transform:rotate(-3deg)}
+  50%{transform:rotate(3deg)}
+  100%{transform:rotate(-3deg)}
+}
+
+/* song list */
+.song-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.song-list .song-play{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;cursor:pointer;text-align:left}
+
+/* audio controls */
+.audio-controls{margin-top:12px}
+.player-ui{display:flex;align-items:center;gap:10px}
+#player-track{font-size:14px;color:var(--muted)}
+
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.photo{min-height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.placeholder{background:linear-gradient(135deg, rgba(255,127,191,0.12), rgba(122,81,255,0.08));border:1px dashed rgba(255,255,255,0.04)}
+
+/* proposal */
+.proposal-actions{display:flex;gap:12px;margin-top:12px}
+.teddy{width:120px;max-width:60%;display:block;margin:10px auto}
+.thank{font-size:18px;margin:8px 0;color:var(--pink);font-weight:700}
+.date-type{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.final-confirm{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+/* footer */
+.footer{margin-top:10px;color:rgba(255,255,255,0.45);font-size:12px}
+
+/* responsive */
+@media (min-width:680px){
+  .gallery-grid{grid-template-columns:repeat(4,1fr)}
+  .input-row{max-width:560px}
+}
+
+/* small animations */
+@keyframes pop {
+  0%{transform:scale(0.95);opacity:0}
+  60%{transform:scale(1.02);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+.card{animation:pop .45s ease both}
+
+/* Letter section */
+.letter-section{
+  position: relative;
+  padding: 20px;
+  background: rgba(0,0,0,0.45);
+  border-radius: 18px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  min-height:250px;
+}
+
+.letter-wrap{
+  position: relative;
+}
+
+.letter-text{
+  font-family:"Dancing Script","Poppins";
+  font-size:18px;
+  line-height:1.6;
+  color:#ffd1e8;
+  animation:fadeIn 2s ease forwards;
+}
+
+/* Floating teddy bear */
+#teddy-bear{
+  position:absolute;
+  bottom:10px;
+  left:-80px;
+  width:60px;
+  animation:teddyMove 12s linear infinite;
+}
+
+/* Teddy animation: move left→right gently */
+@keyframes teddyMove{
+  0%{left:-80px;transform:rotate(-5deg)}
+  50%{left:calc(100% + 80px);transform:rotate(5deg)}
+  100%{left:-80px;transform:rotate(-5deg)}
+}
+
+/* Falling hearts */
+.falling-heart{
+  position:fixed;
+  font-size:14px;
+  pointer-events:none;
+  z-index:9999;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* Letter fade-in */
+@keyframes fadeIn{
+  0%{opacity:0;transform:translateY(20px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
